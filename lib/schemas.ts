@@ -1,72 +1,26 @@
 import { z } from "zod";
 
-export const contactSchema = z.object({
-  firstName: z
-    .string({ required_error: "First name is required" })
-    .trim()
-    .min(1, "First name is required")
-    .optional(),
-  lastName: z.string().trim().optional(),
-  phone: z.string().trim().optional(),
-  email: z.string().trim().email("Enter a valid email").optional(),
-});
-
-export const quoteRequestSchema = z.object({
-  address: z.string().trim().min(3, "Address is required"),
-  firstName: z.string().trim().optional(),
-  lastName: z.string().trim().optional(),
-  phone: z.string().trim().optional(),
-  email: z.string().trim().optional(),
-  source: z.enum(["wix_redirect", "direct"]).default("direct"),
-});
-
-export const quoteFeatureSchema = z.object({
-  label: z.string(),
-  included: z.boolean(),
-});
-
-export const quotePlanSchema = z.object({
-  planId: z.enum(["biannual", "quarterly", "monthly"]),
-  planName: z.string(),
-  headlineDiscountText: z.string(),
-  priceOneTime: z.number().nonnegative(),
-  pricePerVisit: z.number().nonnegative(),
-  billingCadenceText: z.string(),
-  features: z.array(quoteFeatureSchema).length(4),
-  recommended: z.boolean(),
-});
-
-export const quoteResponseSchema = z.object({
-  currency: z.literal("USD"),
-  addressNormalized: z.string(),
-  quotes: z.array(quotePlanSchema),
-});
-
-export const scheduleRequestSchema = z.object({
-  address: z.string().trim().min(3, "Address is required"),
-  planId: z.enum(["biannual", "quarterly", "monthly"]),
-  planName: z.string(),
-  price: z.number().nonnegative(),
-  currency: z.literal("USD"),
-  date: z.string().refine((val) => !Number.isNaN(new Date(val).getTime()), {
-    message: "Date must be valid",
+export const quoteSchema = z.object({
+  address: z.string().min(5, "Enter a valid address."),
+  propertyType: z.enum(["house", "townhome", "apartment"]),
+  windows: z.number().min(1).max(100),
+  stories: z.number().refine((value) => [1, 2, 3].includes(value), "Select stories."),
+  addOns: z.object({
+    interior: z.boolean(),
+    screens: z.boolean(),
+    tracks: z.boolean(),
+    hardWater: z.boolean(),
   }),
-  timeSlot: z.string().trim().min(1, "Time slot is required"),
-  contact: z.object({
-    firstName: z.string().trim().optional(),
-    lastName: z.string().trim().optional(),
-    phone: z.string().trim().optional(),
-    email: z.string().trim().email("Enter a valid email").optional(),
-  }),
+  condition: z.enum(["light", "moderate", "heavy"]),
 });
 
-export const scheduleResponseSchema = z.object({
-  scheduledAt: z.string(),
-  planName: z.string(),
-  price: z.number(),
-  currency: z.literal("USD"),
-  address: z.string(),
+export const bookingSchema = z.object({
+  name: z.string().min(2, "Please enter your name."),
+  phone: z.string().min(10, "Please enter a valid phone number."),
+  email: z.email("Please enter a valid email."),
+  notes: z.string().max(500).optional(),
+  slot: z.string().min(1, "Select a time slot."),
 });
 
-export type QuotePlan = z.infer<typeof quotePlanSchema>;
-export type QuoteResponse = z.infer<typeof quoteResponseSchema>;
+export type QuoteFormValues = z.output<typeof quoteSchema>;
+export type BookingFormValues = z.output<typeof bookingSchema>;

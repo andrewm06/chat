@@ -1,4 +1,4 @@
-import type { HTMLAttributes, HTMLHeadingElement } from "react";
+import type { HTMLAttributes } from "react";
 import { twMerge } from "tailwind-merge";
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
