@@ -1,46 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --lime-50: #f0ffe7;
-  --lime-100: #e1ffd1;
-  --lime-200: #c8ffaf;
-  --lime-300: #a0ff7a;
-  --lime-400: #80f15a;
-  --lime-500: #65d943;
-  --lime-600: #4eb432;
-  --lime-700: #3c8f27;
-  --lime-800: #2e6f1f;
-  --lime-900: #24571a;
-  --lime-950: #0f2f0c;
+  --brand-primary-lime: #A3EA57;
+  --brand-deep-green: #1F4D2B;
+  --brand-accent-green: #3E7C3A;
+  --brand-white: #FFFFFF;
+  --brand-neutral-gray: #E6E6E6;
 }
 
 @theme inline {
-  --color-lime-25: #f6fff1;
-  --color-lime-50: var(--lime-50);
-  --color-lime-100: var(--lime-100);
-  --color-lime-200: var(--lime-200);
-  --color-lime-300: var(--lime-300);
-  --color-lime-400: var(--lime-400);
-  --color-lime-500: var(--lime-500);
-  --color-lime-600: var(--lime-600);
-  --color-lime-700: var(--lime-700);
-  --color-lime-800: var(--lime-800);
-  --color-lime-900: var(--lime-900);
-  --color-lime-950: var(--lime-950);
+  --color-brand-lime: var(--brand-primary-lime);
+  --color-brand-deep: var(--brand-deep-green);
+  --color-brand-deep-dark: #1b4527;
+  --color-brand-accent: var(--brand-accent-green);
+  --color-brand-gray: var(--brand-neutral-gray);
+  --color-brand-lime-tint: rgb(163 234 87 / 0.05);
   --font-sans: var(--font-sans);
 }
 
 body {
-  background: linear-gradient(135deg, #c8ffaf 0%, #f6fff1 48%, #c8ffaf 100%);
-  color: var(--color-lime-950);
+  background: var(--brand-white);
+  color: var(--brand-deep-green);
 }
 
-.lime-card {
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-}
-
-.lime-glow {
-  box-shadow: 0 22px 60px rgba(101, 217, 67, 0.28);
+.hero-accent {
+  background: linear-gradient(135deg, #A3EA57 0%, #7EDC3A 100%);
+  filter: blur(60px);
+  opacity: 0.22;
 }

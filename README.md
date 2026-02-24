@@ -1,52 +1,92 @@
-# Lime Window Cleaning Quote App
+# Lime Window Cleaning Website
 
-A conversion-focused Next.js (App Router) experience that mirrors the Lime Window Cleaning brand and funnels visitors into the **Quarterly Cleaning** plan. The flow covers quote capture, plan selection, mock scheduling, and a confirmation page—optimized for Wix redirects.
+Production-ready Next.js App Router website for **Lime Window Cleaning** with:
+- Marketing homepage (`/`)
+- Multi-step instant quote wizard (`/quote`)
+- Booking flow with scheduling (`/book`)
+- Confirmation page with downloadable ICS calendar (`/book/confirmation`)
+- Mock booking API (`/api/booking`)
 
-## Features
-- **Brand-true UI:** Lime gradients, rounded cards, and Lime Membership cards styled like the Wix site. Quarterly plan is pre-selected and highlighted.
-- **Quote flow:** `/quote` accepts an optional `address` query param from Wix. Collects address (required) plus optional first/last name, phone, and email.
-- **API-backed pricing:** `POST /api/quote` calls an n8n webhook (configurable) with Zod validation, timeout, and a mock mode.
-- **Plan selection:** Bi-Annual, Quarterly (most popular), and Monthly cards with checklist features and clear value framing.
-- **Scheduling:** Local mock scheduling for the next 30 days and four time slots. `POST /api/schedule` is ready for future Google Calendar integration.
-- **Confirmation:** `/success` summarizes address, plan, price, and scheduled time with a link back to limelx.com.
+## Tech Stack
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- shadcn-style UI components
+- React Hook Form + Zod
+- Framer Motion
+- lucide-react
 
-## Getting started
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Configure environment:
-   ```bash
-   cp .env.example .env
-   # Defaults use mock quotes and mock scheduling
-   ```
-3. Run the app:
-   ```bash
-   npm run dev
-   ```
-4. Open the quote flow:
-   ```
-   http://localhost:3000/quote
-   ```
+## Folder Structure
 
-## Environment variables
-`USE_MOCK_QUOTES` and `USE_MOCK_SCHEDULING` are `true` by default for local development.
-
+```txt
+app/
+  api/
+    booking/route.ts
+  book/
+    confirmation/page.tsx
+    page.tsx
+  quote/page.tsx
+  globals.css
+  layout.tsx
+  page.tsx
+components/
+  book/BookingFlow.tsx
+  quote/QuoteWizard.tsx
+  site/
+    MobileFloatingCta.tsx
+    Navbar.tsx
+    SectionFade.tsx
+  ui/
+    button.tsx
+lib/
+  brand.ts
+  pricing.ts
+  schemas.ts
+  utils.ts
+tailwind.config.ts
 ```
-N8N_QUOTE_WEBHOOK_URL=""   # Set for live pricing; leave blank for mock quotes
-USE_MOCK_QUOTES=true
-USE_MOCK_SCHEDULING=true   # Set to false when Google Calendar is wired
-GOOGLE_CALENDAR_CLIENT_ID=""
-GOOGLE_CALENDAR_CLIENT_SECRET=""
-GOOGLE_CALENDAR_REDIRECT_URI=""
-GOOGLE_CALENDAR_ID=""
+
+## Setup
+
+1. Install dependencies
+```bash
+npm install
 ```
 
-## API routes
-- `POST /api/quote` – sends `{ address, firstName?, lastName?, phone?, email?, source }` to the n8n webhook or returns mock quotes. Validates responses with Zod and times out after 10s.
-- `POST /api/schedule` – mock scheduler that returns a combined ISO timestamp. Includes TODOs for Google Calendar using the provided OAuth env vars.
+2. Run development server
+```bash
+npm run dev
+```
 
-## Notes for production
-- Set `USE_MOCK_QUOTES=false` and provide `N8N_QUOTE_WEBHOOK_URL` to enable live pricing.
-- Implement Google Calendar inside `/api/schedule` and set `USE_MOCK_SCHEDULING=false` when ready.
-- The homepage (`/`) redirects to `/quote` to keep the funnel focused.
+3. Open:
+- Home: `http://localhost:3000`
+- Quote: `http://localhost:3000/quote`
+- Booking: `http://localhost:3000/book`
+
+## Configuration Guide
+
+### Change phone number
+Edit `lib/brand.ts`:
+- `contact.phoneDisplay`
+- `contact.phoneHref`
+
+### Change service area
+Edit `lib/brand.ts`:
+- `contact.serviceArea`
+
+### Edit pricing constants
+Edit `lib/pricing.ts` in `pricingConfig`:
+- `ratePerWindow`
+- `storyMultiplier`
+- `interiorMultiplier`
+- `screensPer`
+- `tracksPer`
+- `hardWaterFlat`
+- `heavyBuildupMultiplier`
+
+### Replace logo file
+Replace branding UI in `components/branding/LimeLogo.tsx` or swap to your own SVG/asset and update imports where used.
+
+## Booking + Quote behavior
+- Quote wizard computes dynamic package prices from constants and stores quote in localStorage.
+- Booking page loads quote from localStorage, enforces valid future slots (Mon–Sat, 9 AM–6 PM, every 2 hours), and submits to mocked API.
+- Confirmation page shows booking ID, date/time, quote breakdown, and supports ICS download.
